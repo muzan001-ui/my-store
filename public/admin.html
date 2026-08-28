@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - متجري</title>
+    <style>
+        body { 
+            font-family: system-ui, -apple-system, sans-serif; 
+            background-color: #fff0f5; 
+            margin: 0; 
+            padding: 20px; 
+            direction: rtl; 
+            color: #222222; 
+        }
+        .container { 
+            max-width: 1000px; 
+            margin: 0 auto; 
+            background: white; 
+            padding: 30px; 
+            border-radius: 20px; 
+            box-shadow: 0 5px 20px rgba(255, 182, 193, 0.3); 
+            border: 1px solid #ffe4e1; 
+        }
+        .header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            border-bottom: 2px solid #ffe4e1; 
+            padding-bottom: 15px; 
+            margin-bottom: 25px; 
+        }
+        .header h2 { 
+            color: #111111; 
+            margin: 0; 
+            font-weight: bold; 
+        }
+        .btn-logout { 
+            background-color: #ff4d6d; 
+            color: white; 
+            border: none; 
+            padding: 8px 18px; 
+            border-radius: 20px; 
+            cursor: pointer; 
+            font-weight: bold; 
+        }
+        
+        .section-title { 
+            color: #111111; 
+            margin-top: 30px; 
+            margin-bottom: 15px; 
+            border-right: 4px solid #ff758c; 
+            padding-right: 10px; 
+            font-weight: bold; 
+        }
+        .form-group { 
+            margin-bottom: 15px; 
+        }
+        label { 
+            display: block; 
+            margin-bottom: 5px; 
+            font-weight: bold; 
+            color: #222222; 
+        }
+        input { 
+            width: 100%; 
+            padding: 10px; 
+            border: 1px solid #ffb6c1; 
+            border-radius: 8px; 
+            box-sizing: border-box; 
+            outline: none; 
+            color: #000; 
+        }
+        
+        .btn-add { 
+            background: linear-gradient(45deg, #ff758c, #ff7eb3); 
+            color: white; 
+            border: none; 
+            padding: 12px; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            font-size: 16px; 
+            font-weight: bold; 
+            width: 100%; 
+            box-shadow: 0 3px 10px rgba(255, 117, 140, 0.3); 
+        }
+        .btn-add:hover { 
+            opacity: 0.9; 
+        }
+        
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin-top: 15px; 
+            background: #fff; 
+        }
+        th, td { 
+            border: 1px solid #ffe4e1; 
+            padding: 12px; 
+            text-align: right; 
+            color: #222222; 
+        }
+        th { 
+            background-color: #fff0f5; 
+            color: #111111; 
+            font-weight: bold; 
+        }
+        .btn-delete { 
+            background-color: #ff4d6d; 
+            color: white; 
+            border: none; 
+            padding: 6px 14px; 
+            border-radius: 15px; 
+            cursor: pointer; 
+            font-weight: bold; 
+        }
+        .img-preview { 
+            width: 55px; 
+            height: 55px; 
+            object-fit: cover; 
+            border-radius: 8px; 
+            border: 1px solid #ffb6c1; 
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h2>لوحة التحكم 👑</h2>
+        <button class="btn-logout" onclick="logout()">تسجيل الخروج</button>
+    </div>
+
+    <!-- قسم إضافة منتج جديد -->
+    <h3 class="section-title">إضافة منتج جديد 🛍️</h3>
+    <form id="addProductForm">
+        <div class="form-group">
+            <label>اسم المنتج:</label>
+            <input type="text" id="title" required placeholder="مثال: حقيبة نسائية فاخرة">
+        </div>
+        <div class="form-group">
+            <label>الوصف:</label>
+            <input type="text" id="description" required placeholder="مثال: خامة ممتازة وتصميم عصري">
+        </div>
+        <div class="form-group">
+            <label>السعر (د.ج):</label>
+            <input type="number" id="price" required placeholder="مثال: 3500">
+        </div>
+        <div class="form-group">
+            <label>اختاري صورة المنتج من جهازك:</label>
+            <input type="file" id="imageFile" accept="image/*" required>
+        </div>
+        <button type="submit" class="btn-add">إضافة المنتج للمتجر ✨</button>
+    </form>
+
+    <!-- قسم إدارة المنتجات -->
+    <h3 class="section-title">المنتجات المعروضة 📦</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>الصورة</th>
+                <th>اسم المنتج</th>
+                <th>السعر</th>
+                <th>التحكم</th>
+            </tr>
+        </thead>
+        <tbody id="productsTable"></tbody>
+    </table>
+
+    <!-- قسم استلام الطلبيات -->
+    <h3 class="section-title">الطلبيات الواردة 📋</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>اسم الزبون</th>
+                <th>رقم الهاتف</th>
+                <th>العنوان</th>
+                <th>نوع التوصيل</th>
+                <th>المنتج المطلوب</th>
+                <th>المبلغ الإجمالي</th>
+            </tr>
+        </thead>
+        <tbody id="ordersTable"></tbody>
+    </table>
+</div>
+
+<script>
+    // حماية الصفحة والتأكد من تسجيل الدخول
+    if (localStorage.getItem('adminAuth') !== 'true') {
+        window.location.href = "login.html";
+    }
+
+    function logout() {
+        localStorage.removeItem('adminAuth');
+        window.location.href = "login.html";
+    }
+
+    // جلب وعرض المنتجات
+    function loadProducts() {
+        fetch('/api/products')
+            .then(res => res.json())
+            .then(products => {
+                const tbody = document.getElementById('productsTable');
+                tbody.innerHTML = '';
+                if (!products || products.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">لا توجد منتجات حالياً</td></tr>';
+                    return;
+                }
+                products.forEach(p => {
+                    tbody.innerHTML += `
+                        <tr>
+                            <td><img src="${p.image}" class="img-preview" alt="product"></td>
+                            <td>${p.title}</td>
+                            <td>${p.price} د.ج</td>
+                            <td><button class="btn-delete" onclick="deleteProduct(${p.id})">حذف</button></td>
+                        </tr>
+                    `;
+                });
+            })
+            .catch(err => console.error("خطأ في جلب المنتجات:", err));
+    }
+
+    // حذف منتج
+    function deleteProduct(id) {
+        if (confirm("هل أنت متأكد من حذف هذا المنتج؟")) {
+            fetch(`/api/products/${id}`, { method: 'DELETE' })
+                .then(res => res.json())
+                .then(() => loadProducts())
+                .catch(err => console.error("خطأ في الحذف:", err));
+        }
+    }
+
+    // إضافة منتج جديد
+    document.getElementById('addProductForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const fileInput = document.getElementById('imageFile');
+        const file = fileInput.files[0];
+        
+        const sendData = (imageData = '') => {
+            const productData = {
+                title: document.getElementById('title').value,
+                description: document.getElementById('description').value,
+                price: document.getElementById('price').value,
+                image: imageData
+            };
+
+            fetch('/api/products', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(productData)
+            })
+            .then(res => {
+                if (!res.ok) throw new Error('فشل السيرفر في إضافة المنتج');
+                return res.json();
+            })
+            .then(data => {
+                alert("تمت إضافة المنتج بنجاح! ✨");
+                document.getElementById('addProductForm').reset();
+                loadProducts();
+            })
+            .catch(err => {
+                console.error(err);
+                alert("❌ حدث خطأ أثناء إضافة المنتج! تأكد من تشغيل السيرفر node server.js");
+            });
+        };
+
+        if (file) {
+            const reader = new FileReader();
+            reader.onloadend = function() {
+                sendData(reader.result);
+            };
+            reader.readAsDataURL(file);
+        } else {
+            sendData();
+        }
+    });
+
+    // جلب وعرض الطلبيات الواردة من الزبائن
+    function loadOrders() {
+        fetch('/api/orders')
+            .then(res => res.json())
+            .then(orders => {
+                const tbody = document.getElementById('ordersTable');
+                tbody.innerHTML = '';
+                if (!orders || orders.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">لا توجد طلبيات مسجلة حالياً</td></tr>';
+                    return;
+                }
+                orders.forEach(o => {
+                    tbody.innerHTML += `
+                        <tr>
+                            <td>${o.name || o.fullName || 'غير محدد'}</td>
+                            <td>${o.phone || 'غير محدد'}</td>
+                            <td>${o.address || o.city || 'غير محدد'}</td>
+                            <td>${o.delivery || o.delivery_type || 'غير محدد'}</td>
+                            <td>${o.product || o.product_title || 'غير محدد'}</td>
+                            <td><strong>${o.totalPrice || o.total_price || 0} د.ج</strong></td>
+                        </tr>
+                    `;
+                });
+            })
+            .catch(err => console.error("خطأ في جلب الطلبيات:", err));
+    }
+
+    // تشغيل الدوال عند فتح الصفحة
+    loadProducts();
+    loadOrders();
+</script>
+
+</body>
+</html>

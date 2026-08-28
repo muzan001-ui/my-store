@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>تسجيل الدخول - لوحة التحكم</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background: #f4f4f9; margin: 0; }
+        .login-card { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); width: 300px; text-align: center; }
+        input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        button { width: 100%; padding: 10px;font-size: larger; font-weight: 500; background: #db1cac; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #218838; }
+    </style>
+</head>
+<body>
+
+<div class="login-card">
+    <h2>دخول صاحب المتجر</h2>
+    <input type="password" id="pass" placeholder="أدخل كلمة السر">
+    <button onclick="checkPass()">دخول</button>
+</div>
+
+<script>
+function checkPass() {
+    const p = document.getElementById('pass').value;
+    // يمكنك تغيير كلمة السر "123456" لأي كلمة تختارها
+    if(p === "112233") {
+        localStorage.setItem('adminAuth', 'true');
+        window.location.href = "admin.html";
+    } else {
+        alert("كلمة السر خاطئة!");
+    }
+}
+</script>
+
+</body>
+</html>
